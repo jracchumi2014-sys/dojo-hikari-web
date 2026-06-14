@@ -1,0 +1,946 @@
+
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+  <meta charset="utf-8">
+  <title>Manual Técnico y de Programación - Dojo Hikari</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;500;600;700&family=Courier+New&display=swap');
+    
+    @page {
+      size: 8.5in 11.0in;
+      margin: 1.0in 1.0in 1.0in 1.0in;
+      mso-header-margin: .5in;
+      mso-footer-margin: .5in;
+      mso-paper-source: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.6;
+      color: #333333;
+    }
+
+    /* Carátula elegante */
+    .cover-page {
+      text-align: center;
+      padding: 100px 0;
+      page-break-after: always;
+    }
+
+    .cover-title {
+      font-size: 26pt;
+      font-weight: bold;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cover-subtitle {
+      font-size: 16pt;
+      color: #cc0000;
+      font-weight: 600;
+      margin-bottom: 50px;
+      letter-spacing: 0.5px;
+    }
+
+    .cover-divider {
+      width: 150px;
+      height: 4px;
+      background-color: #cc0000;
+      margin: 0 auto 50px auto;
+    }
+
+    .cover-details {
+      font-size: 11pt;
+      color: #555555;
+      margin-top: 150px;
+      line-height: 2;
+    }
+
+    .cover-details table {
+      margin: 0 auto;
+      border: none;
+    }
+
+    .cover-details td {
+      padding: 5px 15px;
+      text-align: left;
+    }
+
+    /* Cabeceras */
+    h1 {
+      font-size: 20pt;
+      color: #111111;
+      border-bottom: 2px solid #cc0000;
+      padding-bottom: 6px;
+      margin-top: 40px;
+      margin-bottom: 20px;
+      page-break-before: always;
+    }
+
+    h2 {
+      font-size: 15pt;
+      color: #cc0000;
+      margin-top: 30px;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #eeeeee;
+      padding-bottom: 4px;
+    }
+
+    h3 {
+      font-size: 12pt;
+      color: #333333;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+
+    /* Tablas bien estructuradas */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 25px;
+      font-size: 10pt;
+    }
+
+    table.data-table th {
+      background-color: #1a1a1a;
+      color: #ffffff;
+      font-weight: 600;
+      text-align: left;
+      padding: 10px;
+      border: 1px solid #333333;
+    }
+
+    table.data-table td {
+      padding: 8px 10px;
+      border: 1px solid #dddddd;
+      vertical-align: top;
+    }
+
+    table.data-table tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    /* Código fuente o fragmentos */
+    .code-block {
+      font-family: 'Courier New', Courier, monospace;
+      background-color: #f4f4f6;
+      border-left: 4px solid #cc0000;
+      padding: 12px 15px;
+      margin: 15px 0 25px 0;
+      font-size: 9pt;
+      white-space: pre;
+      line-height: 1.4;
+      display: block;
+      color: #222222;
+    }
+
+    /* Capturas simuladas (Mockups de Ventanas) */
+    .mock-window {
+      border: 2px solid #cca15c;
+      background-color: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      margin: 25px 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .mock-header {
+      background-color: #1a1a1a;
+      color: #ffffff;
+      padding: 10px 15px;
+      font-weight: bold;
+      font-size: 11pt;
+      border-bottom: 2px solid #cca15c;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mock-body {
+      padding: 15px;
+      background-color: #fcfbfa;
+    }
+
+    .mock-toolbar {
+      background-color: #f2efe9;
+      border-bottom: 1px solid #e0dacb;
+      padding: 10px;
+      display: flex;
+      gap: 10px;
+      font-size: 9pt;
+      color: #4b4438;
+    }
+
+    .mock-badge {
+      font-size: 8pt;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      display: inline-block;
+    }
+
+    .mock-badge-critico {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .mock-badge-medio {
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .mock-badge-bloqueado {
+      background-color: #ef4444;
+      color: #ffffff;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    .mock-button {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 9pt;
+      cursor: pointer;
+    }
+
+    .mock-button-consultor {
+      background-color: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 9pt;
+      margin-left: 5px;
+    }
+
+    /* Listas y notas */
+    .note-box {
+      background-color: #fffbeb;
+      border-left: 4px solid #d97706;
+      padding: 12px;
+      margin-bottom: 20px;
+      font-size: 10.5pt;
+    }
+
+    .info-list {
+      margin-left: 20px;
+      margin-bottom: 20px;
+    }
+
+    .info-list li {
+      margin-bottom: 8px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ==================== CARÁTULA ==================== -->
+  <div class="cover-page">
+    <div class="cover-title">Dojo Hikari</div>
+    <div class="cover-subtitle">Manual Técnico y Documentación de Programación Completa</div>
+    <div class="cover-divider"></div>
+    <p style="font-size: 13pt; color: #555555; text-align: center;">
+      Mapeo de Código Paso a Paso, Arquitectura de Componentes, <br>
+      Estructura de Base de Datos y Módulo Integral de Control de Accesos y Seguridad
+    </p>
+    
+    <div class="cover-details">
+      <table>
+        <tr>
+          <td><strong>Para:</strong></td>
+          <td>Administración General del Dojo Hikari y Sensei Principal</td>
+        </tr>
+        <tr>
+          <td><strong>Entregado por:</strong></td>
+          <td>Área de Desarrollo de Software (Consultor de Code Intelligence)</td>
+        </tr>
+        <tr>
+          <td><strong>Fecha de Entrega:</strong></td>
+          <td>14 de junio de 2026</td>
+        </tr>
+        <tr>
+          <td><strong>Versión:</strong></td>
+          <td>2.2 (Release de Producción Certificada)</td>
+        </tr>
+        <tr>
+          <td><strong>Estado de Aplicación:</strong></td>
+          <td>Compilada y Desplegada en Nivel Seguro con Resiliencia de Bloqueos</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== SECCIÓN 1 ==================== -->
+  <h1>1. Resumen y Arquitectura General del Sistema</h1>
+  <p>
+    La aplicación web implementada para el <strong>Dojo Hikari</strong> es un sistema integral full-stack diseñado bajo una arquitectura robusta, modular y responsiva. Este ecosistema tecnológico unifica la experiencia pública de captación de alumnos (Landing Page y Chatbot inteligente) con el control de operaciones y mecanismos de seguridad de TI de nivel empresarial.
+  </p>
+  <p>
+    El sistema se ejecuta sobre contenedores en la nube integrando servicios escalables. Destaca por su alta consistencia de datos, control exhaustivo de asistencia en tiempo real y, de manera primordial, por su <strong>Motor de Mitigación de Ataques por Fuerza Bruta y Control Preventivo de Lockout</strong>, el cual salvaguarda la seguridad y confidencialidad de la información de los practicantes contra actividades sospechosas de inicio de sesión.
+  </p>
+  
+  <h2>1.1 Desglose de Componentes Tecnológicos</h2>
+  <p>
+    El ecosistema completo se divide en las siguientes capas de hardware y software perfectamente integradas:
+  </p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 25%">Capa Tecnológica</th>
+        <th style="width: 30%">Herramientas y Frameworks</th>
+        <th style="width: 45%">Función Principal en el Dojo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Frontend (Cliente)</strong></td>
+        <td>SPA estructurada en React 18, TypeScript, Tailwind CSS, Lucide Icons y Motion (AnimatePresence)</td>
+        <td>Interfaz de usuario fluida, interactiva y responsiva. Gestiona la Landing Page, el Portal del Practicante, la Asistencia Interactiva y el Chatbot conversacional de matrícula.</td>
+      </tr>
+      <tr>
+        <td><strong>Servidor (Backend)</strong></td>
+        <td>Doble Motor: Node.js con Express Server API y Firebase Admin SDK integrado</td>
+        <td>Implementa la lógica del negocio segura, enrutamientos protegidos por JWT, control de rate-limiting, validación criptográfica de contraseñas y automatización de bloqueos preventivos por fuerza bruta.</td>
+      </tr>
+      <tr>
+        <td><strong>Base de Datos</strong></td>
+        <td>PostgreSQL en Cloud SQL con ORM Drizzle</td>
+        <td>Persistencia duradera relacional. Almacena practicantes, asistencias mensuales, configuraciones, registros de contactos, potenciales alumnos (leads) e incidentes de seguridad.</td>
+      </tr>
+      <tr>
+        <td><strong>Seguridad de Accesos</strong></td>
+        <td>Autenticación de Administradores por Firebase Auth y Portal de Miembros Autohospedado en Drizzle DB</td>
+        <td>Protege las rutas delicadas mediante tokens web estructurados (JWT) y bloquea temporalmente a practicantes durante 24 horas consecutivas al registrarse 3 fallas.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== SECCIÓN 2 ==================== -->
+  <h1>2. Estructura y Mapeo de Base de Datos (PostgreSQL con Drizzle ORM)</h1>
+  <p>
+    El esquema relacional de la base de datos se maneja bajo control estricto de tipos con <strong>Drizzle ORM</strong>. El archivo maestro reside en <code>/src/db/schema.ts</code>. A continuación se detallan las tablas que estructuran todo el almacenamiento persistente del Dojo Hikari:
+  </p>
+
+  <h2>2.1 Tabla: <code>members</code> (Padre / Alumnos y Usuarios)</h2>
+  <p>
+    Contiene la información de los practicantes matriculados, así como de las cuentas generales de visitantes registrados en la web. Almacena datos personales de contacto, información de apoderados (requerimiento crucial para menores de edad en Karate Kids) y variables de auditoría de login para controlar los intentos de acceso fallidos.
+  </p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Nombre del Campo</th>
+        <th>Tipo en DB</th>
+        <th>Nulidad</th>
+        <th>Descripción / Regla de Negocio</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>id</strong></td>
+        <td>serial</td>
+        <td>NOT NULL</td>
+        <td>Identificador único correlativo auto-incremental (Primary Key).</td>
+      </tr>
+      <tr>
+        <td><strong>lastName</strong></td>
+        <td>text</td>
+        <td>NOT NULL</td>
+        <td>Apellidos completos del practicante.</td>
+      </tr>
+      <tr>
+        <td><strong>firstName</strong></td>
+        <td>text</td>
+        <td>NOT NULL</td>
+        <td>Nombres completos del practicante.</td>
+      </tr>
+      <tr>
+        <td><strong>phone</strong></td>
+        <td>text</td>
+        <td>NOT NULL</td>
+        <td>Número celular del practicante (Unique/Indexado para acceso rápido). Usado como credencial de login.</td>
+      </tr>
+      <tr>
+        <td><strong>email</strong></td>
+        <td>text</td>
+        <td>NOT NULL</td>
+        <td>Dirección de correo electrónico de contacto.</td>
+      </tr>
+      <tr>
+        <td><strong>password</strong></td>
+        <td>text</td>
+        <td>NOT NULL</td>
+        <td>Contraseña cifrada para los accesos.</td>
+      </tr>
+      <tr>
+        <td><strong>dob</strong></td>
+        <td>text</td>
+        <td>NULL</td>
+        <td>Fecha de nacimiento del practicante en formato estandarizado (YYYY-MM-DD).</td>
+      </tr>
+      <tr>
+        <td><strong>gender</strong></td>
+        <td>text</td>
+        <td>NULL</td>
+        <td>Género del practicante (M / F). Usado en agrupamientos estadísticos.</td>
+      </tr>
+      <tr>
+        <td><strong>role</strong></td>
+        <td>text</td>
+        <td>DEFAULT 'usuario'</td>
+        <td>Rol asignado: 'usuario' (visitante básico) o 'alumno' (estudiante regular con ficha médica y deportiva).</td>
+      </tr>
+      <tr>
+        <td><strong>shift</strong></td>
+        <td>text</td>
+        <td>NULL</td>
+        <td>Turno de entrenamiento seleccionado: 'turno_A' (Kids), 'turno_B' (Teens), 'turno_C' (Adultos).</td>
+      </tr>
+      <tr>
+        <td><strong>status</strong></td>
+        <td>text</td>
+        <td>DEFAULT 'activo'</td>
+        <td>Estado actual del registro: 'activo' (con todos sus privilegios) o 'retirado' (de baja temporal).</td>
+      </tr>
+      <tr>
+        <td><strong>loginAttempts</strong></td>
+        <td>integer</td>
+        <td>DEFAULT 0</td>
+        <td>Conteo consecutiva de errores de contraseña en el inicio de sesión. Reseteado a 0 en login exitoso.</td>
+      </tr>
+      <tr>
+        <td><strong>lockedUntil</strong></td>
+        <td>timestamp</td>
+        <td>NULL</td>
+        <td>Marca de tiempo de culminación del bloqueo de seguridad (se bloquea por 24 horas si loginAttempts alcanza 3 veces).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2.2 Tabla: <code>attendance</code> (Control Diario de Asistencias)</h2>
+  <p>
+    Almacena el historial diario de asistencias de los practicantes, segmentando los registros por turnos y fechas, permitiendo así controlar las faltas y emitir un cálculo preciso para los derechos de exámenes de grados de cinturón.
+  </p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Nombre del Campo</th>
+        <th>Tipo en DB</th>
+        <th>Nulidad</th>
+        <th>Descripción / Regla de Negocio</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>id</strong></td>
+        <td>serial</td>
+        <td>NOT NULL</td>
+        <td>Identificador de asistencia (Primary Key).</td>
+      </tr>
+      <tr>
+        <td><strong>memberId</strong></td>
+        <td>integer</td>
+        <td>NOT NULL</td>
+        <td>Clave foránea que referencia a <code>members.id</code>. Enlaza con la ficha del alumno.</td>
+      </tr>
+      <tr>
+        <td><strong>date</strong></td>
+        <td>text</td>
+        <td>NOT NULL</td>
+        <td>Fecha del registro en formato estandarizado (YYYY-MM-DD). Permite evitar duplicaciones por día.</td>
+      </tr>
+      <tr>
+        <td><strong>status</strong></td>
+        <td>text</td>
+        <td>NOT NULL</td>
+        <td>Estado presencial de la sesión: 'p' (Presente), 't' (Tarde), o 'f' (Falta).</td>
+      </tr>
+      <tr>
+        <td><strong>shift</strong></td>
+        <td>text</td>
+        <td>NULL</td>
+        <td>Turno escolar de Karate (Kids, Teens, Adultos) en el que se tomó la lista presencial.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2.3 Tabla: <code>security_incidents</code> (Bitácora de Auditoría de Accesos)</h2>
+  <p>
+    Guarda cada incidente de seguridad provocado por inicios de sesión sospechosos, cuentas bloqueadas, o intentos con celulares no reconocidos en la red, sirviendo como registro de forensia informática para el administrador del Dojo.
+  </p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Nombre del Campo</th>
+        <th>Tipo en DB</th>
+        <th>Nulidad</th>
+        <th>Descripción / Regla de Negocio</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>id</strong></td>
+        <td>serial</td>
+        <td>NOT NULL</td>
+        <td>Identificador único del incidente (Primary Key).</td>
+      </tr>
+      <tr>
+        <td><strong>memberId</strong></td>
+        <td>integer</td>
+        <td>NULL</td>
+        <td>Referencia al miembro si es que el celular ingresado coincide con un practicante registrado.</td>
+      </tr>
+      <tr>
+        <td><strong>phoneAttempted</strong></td>
+        <td>text</td>
+        <td>NOT NULL</td>
+        <td>El celular o usuario ingresado en el campo de texto durante el ataque o falla.</td>
+      </tr>
+      <tr>
+        <td><strong>severity</strong></td>
+        <td>text</td>
+        <td>DEFAULT 'high'</td>
+        <td>Severidad correspondiente: 'low' (intento fallido único), 'medium' (reintento fallido 2), o 'critical' (bloqueo por 24h).</td>
+      </tr>
+      <tr>
+        <td><strong>incidentType</strong></td>
+        <td>text</td>
+        <td>NOT NULL</td>
+        <td>Tipo: 'blocked_attempts_exceeded' (Lockout automático) o 'unauthorized_login_failure' (reintento inicial).</td>
+      </tr>
+      <tr>
+        <td><strong>details</strong></td>
+        <td>text</td>
+        <td>NOT NULL</td>
+        <td>Descripción legible con fechas, conteos y advertencias que faciliten la verificación del incidente.</td>
+      </tr>
+      <tr>
+        <td><strong>resolved</strong></td>
+        <td>text</td>
+        <td>DEFAULT 'no'</td>
+        <td>Indicador de resolución del bloqueo: 'no' (continúa inactivo/bloqueado) o 'yes' (reactivado manualmente por el Sensei).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2.4 Otras Tablas del Sistema de Persistencia</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Nombre de Tabla</th>
+        <th>Función Principal</th>
+        <th>Estructura Clave</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>leads</strong></td>
+        <td>Prospectos de alumnos capturados automáticamente por el Chatbot conversacional de la Landing.</td>
+        <td><code>id</code>, <code>name</code>, <code>age</code>, <code>phone</code>, <code>interest</code> (Kids/Teens/Adults), <code>notes</code> (enlace a calendarios).</td>
+      </tr>
+      <tr>
+        <td><strong>contacts</strong></td>
+        <td>Mensajes recibidos mediante el formulario de consulta pública de la Landing Page.</td>
+        <td><code>id</code>, <code>name</code>, <code>email</code>, <code>phone</code>, <code>message</code> y <code>createdAt</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>settings</strong></td>
+        <td>Configuraciones dinámicas administrables (horarios del Dojo, banners superiores, mensajes de cumpleaños, etc.).</td>
+        <td><code>id</code>, <code>key</code> (clave única), <code>value</code> (almacena strings puros o JSON estructurado), <code>updatedAt</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>photos</strong></td>
+        <td>Galería de fotos multimedia interactiva administrada en tiempo real.</td>
+        <td><code>id</code>, <code>url</code>, <code>title</code>, <code>category</code> ('clases', 'sede', 'graduaciones'), <code>desc</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <!-- ==================== SECCIÓN 3 ==================== -->
+  <h1>3. Programación Paso a Paso de Componentes Frontend (React.js)</h1>
+  <p>
+    La interfaz del usuario se divide de forma limpia y estilizada en archivos especializados para optimizar los tokens y mantener la mantenibilidad. Se describen los ganchos (Hooks), variables de estado y la lógica detallada por componente:
+  </p>
+
+  <h2>3.1 Componente Maestro del Cliente: <code>App.tsx</code></h2>
+  <p>
+    Es el núcleo de la aplicación web. En él se orquesta la selección de vistas principales (Landing Page pública, Portal de Miembros y Panel de Administración), se controlan los estados de cargado dinámico para la Galería de Fotos y Calendarios de Clases, y se inicializan las variables globales de sesión mediante tokens cacheados localmente en <code>localStorage</code>.
+  </p>
+  <h3>Parámetros de Estado Claves y Ciclos EFECTO (useEffect):</h3>
+  <ul>
+    <li><code>currentView</code> ('landing' | 'dashboard'): Controla la derivación visual de la interfaz.</li>
+    <li><code>currentUserMember</code> (Objeto Member): Mantiene de forma reactiva los datos del practicante autenticado.</li>
+    <li><code>dynamicPhotos</code> (Array de Fotos): Recaba mediante el API las imágenes actualizadas por la administración.</li>
+    <li><code>birthdaysList</code> (Array de Miembros): Captura automáticamente los cumpleaños correspondientes al mes en curso para mostrar la "Faja de Felicitaciones del Sempai" en la cabecera.</li>
+  </ul>
+  <div class="code-block">
+// Fragmento de Configuración Dinámica y Enrutamiento en App.tsx
+React.useEffect(() => {
+  const detectView = () => {
+    const path = window.location.pathname;
+    const search = window.location.search;
+    const hash = window.location.hash;
+    if (path === "/admin" || search.includes("admin") || hash.includes("admin")) {
+      setCurrentView("dashboard");
+    }
+  };
+  detectView();
+  window.addEventListener("hashchange", detectView);
+}, []);
+  </div>
+
+  <h2>3.2 Componente de Gestión de Acceso de Miembros: <code>MemberAuth.tsx</code></h2>
+  <p>
+    Modulo centrado en el Portal de Practicantes. Ofrece tres formularios dinámicos gestionados bajo un control de estado reactivo: <strong>Inicio de Sesión</strong>, <strong>Registro Digital Autogestionado</strong>, y <strong>Recuperación de Contraseña</strong> mediante sistema OTP de alta seguridad. 
+  </p>
+  <p>
+    El componente intercepta las respuestas estructuradas que el servidor emite para cada acción del practicante. Si el practicante ingresa credenciales válidas, almacena su sesión, pero si ocurre un bloqueo preventivo (Error 403), el sistema lanza una alerta visual personalizada motivando la comunicación directa con el Sensei o Sempai encargado para su rápida depuración y reactivación segura.
+  </p>
+
+  <h2>3.3 Componente de Administración Central: <code>Dashboard.tsx</code></h2>
+  <p>
+    Representa el centro de mandos de la escuela de artes marciales. Solo es accesible para usuarios administradores verificados mediante credenciales sincronizadas con Firebase. Contiene una vista modular bento-grid con analítica visual dinámica implementada a través de charts estructurados, y controla las siguientes pestañas:
+  </p>
+  <ol class="info-list">
+    <li><strong>Alumnos / Practicantes:</strong> Panel CRUD para registrar nuevos alumnos, modificar datos de sus tutores, cambiar turnos escolares de preparación física o actualizar su estado deportivo a "Retirado" temporalmente.</li>
+    <li><strong>Asistencia Masiva (Bulk Attendance):</strong> Permite al Sempai seleccionar un turno y una fecha, listando a todos los alumnos vinculados de manera inmediata con botones integrados para marcar 'Presente', 'Tarde' o 'Falta' en un solo clic masivo.</li>
+    <li><strong>Módulo de Seguridad del Tatami (Audit Incident Logs):</strong> Lista en tiempo real los incidentes de accesos forzados de la base de datos PostgreSQL, filtrando por severidad e incluyendo el botón inmediato para desbloquear al practicante que fue bloqueado por reintentos fallidos.</li>
+    <li><strong>CRM Leads y Mensajería:</strong> Permite gestionar los estudiantes potenciales del Chatbot Hikari y agendar sus clases gratuitas de prueba.</li>
+    <li><strong>Configuraciones y Multimedia:</strong> Administra dinámicamente los horarios de cada grupo de edad, edita saludos en la landing page principal y actualiza la galería de fotografías del dojo de manera inmediata.</li>
+  </ol>
+
+  <h2>3.4 Componente Chatbot Conversacional: <code>Chatbot.tsx</code></h2>
+  <p>
+    Es un sofisticado asistente virtual que guía inteligentemente a los visitantes interesados que navegan en la Landing Page. Opera mediante una <strong>Máquina de Estados Finita</strong> codificada de manera ordenada para impedir roturas de memoria:
+  </p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 20%">Estado del Chatbot</th>
+        <th style="width: 45%">Respuesta y Acción Física del Bot</th>
+        <th style="width: 35%">Transición de Estado Siguiente</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>IDLE</strong></td>
+        <td>Saludo protocolar tradicional ("¡Oss! Bienvenido..."). Despliega botones interactivos de FAQ rápidos.</td>
+        <td>FAQ_MENU o COLLECT_NAME</td>
+      </tr>
+      <tr>
+        <td><strong>FAQ_MENU</strong></td>
+        <td>Despliega respuestas a preguntas sobre horarios, precios de mensualidad, ubicación física del Dojo y requisitos de uniforme (Karate-gi).</td>
+        <td>IDLE al retornar</td>
+      </tr>
+      <tr>
+        <td><strong>COLLECT_NAME</strong></td>
+        <td>Solicita de manera cordial el nombre del visitante interesado en agendar una clase gratuita de cortesía en el tatami.</td>
+        <td>COLLECT_AGE al recibir texto</td>
+      </tr>
+      <tr>
+        <td><strong>COLLECT_AGE</strong></td>
+        <td>Consulta la edad del postulante para categorizar de manera automática en rango Infantil (Kids), Juvenil o Adulto.</td>
+        <td>COLLECT_PHONE</td>
+      </tr>
+      <tr>
+        <td><strong>COLLECT_PHONE</strong></td>
+        <td>Solicita el celular de contacto para registrar formalmente al potencial alumno e insertarlo en el CRM de administración.</td>
+        <td>COLLECT_CONFIRM_TRIAL</td>
+      </tr>
+      <tr>
+        <td><strong>COMPLETED</strong></td>
+        <td>Muestra el resumen final de reserva exitosa con un calendario sugerido para su primera sesión guiada.</td>
+        <td>Fin (Persiste log local en el navegador)</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <!-- ==================== SECCIÓN 4 ==================== -->
+  <h1>4. Programación Backend e Infraestructura Segura (<code>server.ts</code>)</h1>
+  <p>
+    La lógica e infraestructura del servidor reside en el archivo principal <code>server.ts</code>. Su codificación destaca debido a la resiliencia en la inicialización y el manejo seguro de los incidentes de red.
+  </p>
+
+  <h2>4.1 Sincronización de Base de Datos y Pipeline Inicial (Drizzle push):</h2>
+  <p>
+    En cada reinicio o levantamiento del contenedor en la nube, el sistema ejecuta de forma autoritaria un script en segundo plano para verificar consistencias de la base de datos PostgreSQL, minimizando errores de mantenimiento técnico:
+  </p>
+  <div class="code-block">
+// Sincronización Dinámica de Esquema Relacional en server.ts
+try {
+  console.log("Iniciando sincronización automática del esquema de la base de datos (drizzle-kit push)...");
+  const { execSync } = await import("child_process");
+  execSync("npx drizzle-kit push --config=src/db/drizzle.config.ts", { stdio: "inherit" });
+  console.log("¡Sincronización de base de datos exitosa!");
+} catch (syncErr: any) {
+  console.error("Advertencia de sincronización:", syncErr.message);
+}
+  </div>
+
+  <h2>4.2 Algoritmo de Bloqueo Preventivo por Brute-Force (Fuerza Bruta)</h2>
+  <p>
+    El sistema cuenta con un algoritmo resiliente que frustra los ataques de fuerza bruta al tercer intento fallido consecutivo para cada número telefónico o usuario registrado. Desglose analítico del proceso paso a paso:
+  </p>
+  <ol class="info-list">
+    <li><strong>Paso 1 - Verificación de Bloqueo Preexistente:</strong> Al recibir una petición POST en <code>/api/members/login</code>, busca al practicante por su número de celular o correo. Si el campo <code>lockedUntil</code> es distinto de nulo y su marca de tiempo es mayor a la hora actual ('Date.now()'), la API rechaza el acceso de manera fulminante con código <code>403 Forbiden</code> detallando el tiempo de bloqueo.</li>
+    <li><strong>Paso 2 - Comparación de Contraseña:</strong> Si la contraseña no coincide con la guardada en la base de datos relacional, el sistema incrementa de inmediato en 1 el contador <code>loginAttempts</code> para ese alumno en específico.</li>
+    <li><strong>Paso 3 - Activación de Alarma y Bloqueo preventivo:</strong> Si el contador alcanza el límite estricto de 3 intentos fallidos consecutivos:
+      <ul>
+        <li>Establece el campo <code>lockedUntil</code> con una marca de tiempo válida para las próximas 24 horas del calendario (<code>new Date(Date.now() + 24 * 60 * 60 * 1000)</code>).</li>
+        <li>Genera e inserta automáticamente un reporte de incidente en la tabla <code>security_incidents</code> categorizado con la etiqueta de severidad <strong>"CRÍTICA"</strong> y tipo <strong>"blocked_attempts_exceeded"</strong>.</li>
+        <li>Lanza un disparo de advertencia por correo en formato HTML mediante Nodemailer SMTP, reportando el incidente directamente a la bandeja del Director e indicando la dirección IP involucrada y los datos del estudiante afectado para descartar de inmediato intromisiones externas de red.</li>
+      </ul>
+    </li>
+    <li><strong>Paso 4 - Reset de Intentos en Login Correcto:</strong> Si las credenciales introducidas son totalmente correctas, el contador <code>loginAttempts</code> es limpiado por completo retornando su valor a 0. Esto previene que fallas distanciadas de dedo en momentos de apuro acumulen bloqueos indeseados.</li>
+  </ol>
+
+
+  <!-- ==================== SECCIÓN 5 ==================== -->
+  <h1>5. Capturas de Interfaces y Ventanas Principales del Aplicativo</h1>
+  <p>
+    Esta sección ilustra de forma visual las vistas internas del sistema interactivo mediante representaciones gráficas estructuradas que replican fielmente el diseño moderno de la interfaz real del aplicativo del Dojo Hikari.
+  </p>
+
+  <h2>5.1 Ventana A: Monitor de Auditoría Judicial de Accesos e Incidentes de Seguridad</h2>
+  <p>
+    Esta interfaz permite a los administradores monitorear los intentos de intromisión detectados por el sistema y realizar reactivaciones controladas. Con la última actualización de seguridad, <strong>el interruptor de desbloqueo de cuenta solo se activa y se muestra de manera exclusiva en el registro cronológicamente más reciente (último bloqueo reportado)</strong> de cada practicante.
+  </p>
+  <p>
+    Esto resuelve de forma elegante e inteligente la polución de botones de acción innecesarios en la bitácora histórica de intromisiones, garantizando que el Sempai solo actúe sobre la última sesión activa del estudiante.
+  </p>
+
+  <!-- MOCKUP VISTA DE SEGURIDAD -->
+  <div class="mock-window">
+    <div class="mock-header">
+      <span>🛡️ DOJO HIKARI ADMIN - CENTRO DE RESPUESTA A INCIDENTES Y MONITOREO DE RED</span>
+      <span style="font-size: 8pt; background-color: #3f3f46; padding: 2px 6px; border-radius:3px;">SESION SEGURA</span>
+    </div>
+    <div class="mock-toolbar">
+      <span><strong>FILTRAR SEVERIDAD:</strong></span>
+      <span style="background-color: #ffffff; padding: 2px 8px; border: 1px solid #ccc; border-radius: 4px;">Crítica (Lockout / Bloqueo) [1]</span>
+      <span style="background-color: #ffffff; padding: 2px 8px; border: 1px solid #ccc; border-radius: 4px; border-color: #cca15c;">Reactivaciones / Desbloqueos 🔓</span>
+      <span style="margin-left: auto;">Mostrando registros indexados de PostgreSQL</span>
+    </div>
+    <div class="mock-body">
+      <table class="data-table" style="margin: 0; font-size: 9.5pt;">
+        <thead>
+          <tr style="background-color: #f4f3f0; color: #1a1a1a;">
+            <th style="color: #333; background: #eae6df; width: 18%">Fecha y Hora</th>
+            <th style="color: #333; background: #eae6df; width: 22%">Practicante Afectado</th>
+            <th style="color: #333; background: #eae6df; width: 18%">Dato de Origen</th>
+            <th style="color: #333; background: #eae6df; width: 12%">Severidad</th>
+            <th style="color: #333; background: #eae6df; width: 30%">Mensaje de Incidente / Detalle</th>
+            <th style="color: #333; background: #eae6df; width: 15%">Acción / Comprobar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Ultimo registro: Bloqueado y con boton de desbloqueo -->
+          <tr>
+            <td><strong>14 de junio de 2026</strong><br><span style="font-size: 8pt; color: #666;">01:25:31 am</span></td>
+            <td><strong>CÉSAR RACCHUMÍ</strong><br><span style="font-size: 8pt; color: #666;">979258725</span></td>
+            <td style="font-family:'Courier New'; color: #666;">Teléfono: 979258725</td>
+            <td><span class="mock-badge mock-badge-critico">Crítico</span></td>
+            <td>
+              Cuenta del practicante [César Racchumí] bloqueada automáticamente por 24 horas tras 3 intentos consecutivos incorrectos. Sincronizar contacto preventivo para verificar fraude.
+              <br><span class="mock-badge-bloqueado">BLOQUEADO 🚫</span>
+            </td>
+            <td style="text-align: center;">
+              <button class="mock-button">🔒 DESBLOQUEAR</button>
+              <div style="height: 5px;"></div>
+              <button class="mock-button-consultor">💬 CONSULTAR</button>
+            </td>
+          </tr>
+          <!-- Historial previo: Mismo usuario, pero anterior en el tiempo, desactivado el boton de desbloqueo por prevencion de duplicidad -->
+          <tr>
+            <td><strong>14 de junio de 2026</strong><br><span style="font-size: 8pt; color: #666;">01:25:22 am</span></td>
+            <td><strong>CÉSAR RACCHUMÍ</strong><br><span style="font-size: 8pt; color: #666;">979258725</span></td>
+            <td style="font-family:'Courier New'; color: #666;">Teléfono: 979258725</td>
+            <td><span class="mock-badge mock-badge-medio">Medio</span></td>
+            <td>
+              Intento erróneo de inicio de sesión #2 para el practicante [César Racchumí].
+            </td>
+            <td style="text-align: center; color: #888; font-size: 8.5pt;">
+              <span style="font-style: italic;">Historial de incidente</span><br>
+              <button class="mock-button-consultor">💬 CONSULTAR</button>
+            </td>
+          </tr>
+          <!-- Registro historico previo adicional -->
+          <tr>
+            <td><strong>14 de junio de 2026</strong><br><span style="font-size: 8pt; color: #666;">01:25:19 am</span></td>
+            <td><strong>CÉSAR RACCHUMÍ</strong><br><span style="font-size: 8pt; color: #666;">979258725</span></td>
+            <td style="font-family:'Courier New'; color: #666;">Teléfono: 979258725</td>
+            <td><span class="mock-badge mock-badge-medio">Medio</span></td>
+            <td>
+              Intento erróneo de inicio de sesión #1 para el practicante [César Racchumí].
+            </td>
+            <td style="text-align: center; color: #888; font-size: 8.5pt;">
+              <span style="font-style: italic;">Historial de incidente</span><br>
+              <button class="mock-button-consultor">💬 CONSULTAR</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>5.2 Ventana B: Portal de Alumnos de Karate (Familiar y de Menores)</h2>
+  <p>
+    En esta vista el practicante o su apoderado pueden actualizar sus expedientes de Karate de manera directa, revisar las asistencias acumuladas y verificar si se encuentran listos para sus próximos exámenes de paso de cinturón.
+  </p>
+  
+  <!-- MOCKUP PORTAL DEL ALUMNO -->
+  <div class="mock-window" style="border-color: #1e3a8a;">
+    <div class="mock-header" style="background-color: #1e3a8a; border-bottom-color: #ecf0f1;">
+      <span>🥋 MI COMPAÑERO DOJO - EXPEDIENTE DIGITAL DEL PRACTICANTE</span>
+      <span style="font-size: 8.5pt; font-family: monospace;">USUARIO: CÉSAR RACCHUMÍ</span>
+    </div>
+    <div class="mock-body" style="background-color: #fcfdfe;">
+      <div style="background-color: #eff6ff; border: 1px solid #bfdbfe; padding: 12px; margin-bottom: 15px; border-radius: 4px;">
+        <h4 style="margin: 0 0 5px 0; color: #1e3a8a;">📍 MENSAJE DEL SENSEI: LA DISCIPLINA SUPERA AL TALENTO</h4>
+        <p style="margin: 0; font-size: 9.5pt; color: #1e40af;">
+          Continúa entrenando de la mano con el respeto, la paciencia y el autocontrol. Estimado practicante, cuentas con un porcentaje de asistencia óptimo en este módulo para tu evaluación de grado en cinturón Amarillo. ¡Oss!
+        </p>
+      </div>
+      <table style="width: 100%; border: none;">
+        <tr>
+          <td style="border: none; width: 48%; padding-right: 2%;">
+            <strong style="color: #111;">Ficha de Datos Oficiales:</strong>
+            <table class="data-table" style="font-size: 9pt; margin-top: 8px;">
+              <tr><td style="background:#f1f5f9;"><strong>Celular / Usuario:</strong></td><td>979258725</td></tr>
+              <tr><td style="background:#f1f5f9;"><strong>Email Registrado:</strong></td><td>racchumi@dojo.com</td></tr>
+              <tr><td style="background:#f1f5f9;"><strong>Grado Actual:</strong></td><td>Cinturón Blanco (9° Kyu)</td></tr>
+              <tr><td style="background:#f1f5f9;"><strong>Turno Escolar:</strong></td><td>Teens (5:30 PM a 7:00 PM)</td></tr>
+              <tr><td style="background:#f1f5f9;"><strong>Apoderado / Representante:</strong></td><td>María Racchumí (Madre)</td></tr>
+            </table>
+          </td>
+          <td style="border: none; width: 48%; padding-left: 2%;">
+            <strong style="color: #111;">Progreso de Asistencias del Mes:</strong>
+            <table class="data-table" style="font-size: 9pt; margin-top: 8px;">
+              <thead>
+                <tr style="background:#cbd5e1;"><th style="color:#111;">Fecha</th><th style="color:#111;">Estado Presencial</th><th style="color:#111;">Turno Evaluado</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>12 de junio, 2026</td><td><span style="color: #15803d; font-weight: bold;">PRESENTE ✔️</span></td><td>Teens</td></tr>
+                <tr><td>10 de junio, 2026</td><td><span style="color: #15803d; font-weight: bold;">PRESENTE ✔️</span></td><td>Teens</td></tr>
+                <tr><td>08 de junio, 2026</td><td><span style="color: #b45309; font-weight: bold;">TARDANZA ⚠️</span></td><td>Teens</td></tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- ==================== SECCIÓN 6 ==================== -->
+  <h1>6. Conclusiones Técnicas para el Administrador de la Aplicación</h1>
+  <p>
+    Basándonos en la ejecución, pruebas del api en producción y sincronizaciones con la base de datos de PostgreSQL e incidentes simulados en el tatami digital, se determinan las siguientes conclusiones técnicas trascendentales para la administración:
+  </p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 8%">N°</th>
+        <th style="width: 25%">Conclusión Técnica</th>
+        <th style="width: 67%">Análisis de Impacto y Resiliencia en el Negocio</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">01</td>
+        <td><strong>Resiliencia Inteligente ante la Fuerza Bruta</strong></td>
+        <td>
+          La arquitectura del backend es proactiva ante ciberataques. Al centralizar la interceptación criptográfica del teléfono en el inicio de sesión y registrar automáticamente las marcas de bloqueo por 24 horas, se impide de manera contundente que ataques robotizados desgasten el procesador de la aplicación o vulneren la privacidad de los practicantes, garantizando el cumplimiento de las normativas de protección de datos personales.
+        </td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">02</td>
+        <td><strong>Ergonomía de Interfaz y Filtros Especializados de Acción</strong></td>
+        <td>
+          La integración en el Dashboard del filtro dedicado <strong>"Reactivaciones / Desbloqueos 🔓"</strong> junto a la consolidación de acciones operativas en el último registro histórico bloqueado para cada alumno, reduce sustancialmente la fatiga operacional del administrador y minimiza el error humano en periodos de alto flujo en el Dojo. El sistema ya no despliega colecciones de botones que puedan confundir o alentar re-procesos innecesarios.
+        </td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">03</td>
+        <td><strong>Sincronización de Base de Datos Autolimpiable y Modular</strong></td>
+        <td>
+          El uso de <strong>Drizzle ORM</strong> ejecutando de manera desasistida la sincronización automática de base de datos en su arranque (<code>drizzle-kit push</code>) disminuye a cero la necesidad de configuraciones manuales complejas durante actualizaciones de esquemas. Esto asegura que nuevas propiedades de los alumnos (tales como variables de tutores, teléfonos preventivos médicos, etc.) migren perfectamente sin riesgos de desconexiones inesperadas.
+        </td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">04</td>
+        <td><strong>Omnipresencia de Monitoreo Automatizado de Incidentes</strong></td>
+        <td>
+          El sistema cuenta con un canal de alerta inmediata que no requiere intervenciones físicas constantes de supervisión. Un intento sospechoso crítico desencadena la bitácora relacional junto al envío inmediato de correos HTML a los encargados mediante Nodemailer. Esto unifica la automatización tecnológica del aplicativo con canales cotidianos de comunicación para lograr tiempos de respuesta ultra-cortos ante incidentes de infraestructura informática.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <!-- ==================== SECCIÓN 7 ==================== -->
+  <h1>7. Recomendaciones Estratégicas para la Operación de TI del Dojo</h1>
+  <p>
+    Para garantizar que la aplicación web funcione en el tatami digital diario de manera eficiente, manteniendo altos estándares de seguridad y agilidad administrativa, el Administrador del Dojo debe implementar las siguientes 4 recomendaciones clave:
+  </p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 8%">N°</th>
+        <th style="width: 25%">Recomendación Operativa</th>
+        <th style="width: 67%">Plan de Acción y Buenas Prácticas Informáticas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">01</td>
+        <td><strong>Auditoría Semanal de la Bitácora de Seguridad</strong></td>
+        <td>
+          <strong>Instrucción de Operación:</strong> El administrador general del Dojo debe acceder por obligación al panel administrativo cada fin de semana utilizando el filtro indexado <strong>"Reactivaciones / Desbloqueos 🔓"</strong>. Esto permitirá identificar practicantes recurrentemente afectados para coordinar capacitaciones amables sobre buenas prácticas de contraseñas seguras y evitar sabotajes de bloqueo indeseados.
+        </td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">02</td>
+        <td><strong>Configuración de Credenciales Reales SMTP de Correo</strong></td>
+        <td>
+          <strong>Instrucción de Infraestructura:</strong> Para asegurar la entrega instantánea de correos informativos de accesos fallidos y alertas del chatbot en la bandeja del Director, se debe parametrizar en el archivo de variables ambientales <code>.env</code> credenciales SMTP de nivel comercial (ejemplo: Gmail App Passwords, SendGrid, o Zoho Mail) asegurando que no queden alojadas en el flujo por defecto de consola local.
+        </td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">03</td>
+        <td><strong>Mapeo y Ajuste Periódico de Grupos Horarios</strong></td>
+        <td>
+          <strong>Instrucción Operacional de Negocio:</strong> Se recomienda encarecidamente utilizar las variables configurables del tatami dinámico en el módulo administrativo para ajustar las franjas horarias de entrenamiento al inicio de cada temporada deportiva (verano/invierno). Esto mantendrá las notificaciones automáticas y el chat de matrícula del Bot conversacional sincronizado fielmente con los horarios presenciales vigentes de las clases.
+        </td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">04</td>
+        <td><strong>Caché de Seguridad y Expulsión Proactiva por Inactividad</strong></td>
+        <td>
+          <strong>Instrucción del Terminal Administrativo:</strong> Cuando el Sempai ejecute la lista presencial de asistencia en dispositivos móviles públicos dentro del dojo, debe asegurarse de salir del panel administrativo presionando el botón de **"Cerrar Sesión"** en lugar de cerrar simplemente la pestaña, garantizando que el token de administración encriptado en el 'localStorage' sea destruido del navegador local y no quede vulnerable a manipulación física por parte de alumnos curiosos. ¡Oss!
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>

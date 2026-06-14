@@ -1,0 +1,35 @@
+{
+  "dojoName": "Dojo Hikari",
+  "style": "Karate Shotokan Do",
+  "address": "Av. Ferreñafe",
+  "whatsappNumber": "+51 979 238 770",
+  "prices": {
+    "kids": "$35 o S/.130 mensuales",
+    "teens": "$45 o S/.160 mensuales",
+    "adults": "$55 o S/.190 mensuales"
+  },
+  "schedules": {
+    "kids": "Lunes, Miércoles y Viernes de 4:00 PM a 5:15 PM",
+    "teens": "Lunes, Miércoles y Viernes de 5:30 PM a 7:00 PM",
+    "adults": "Martes, Jueves de 7:30 PM a 9:00 PM y Sábados de 10:00 AM a 11:30 AM"
+  },
+  "freeClassCalendarLink": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Clase+de+Prueba+Karate+Dojo+Hikari&details=Clase+de+prueba+gratuita+de+Shotokan+Karate.+Ropa+comoda+deportiva.",
+  "faqs": [
+    {
+      "question": "¿Se requiere experiencia previa?",
+      "answer": "No. El 80% de nuestros alumnos inician desde cero. Las clases son progresivas y nos adaptamos a tu ritmo y condición física actual."
+    },
+    {
+      "question": "¿A partir de qué edad enseñan?",
+      "answer": "Enseñamos desde los 7 años en adelante. Tenemos grupos de edades bien marcados: Niños (7-12), Adolescentes (13-17) y Adultos (18+)."
+    },
+    {
+      "question": "¿Qué vestimenta es necesaria para mi primera clase?",
+      "answer": "Para tu clase de cortesía, solo necesitas ropa deportiva ligera (buzo y polo) y una botella con agua. Entrenamos descalzos."
+    },
+    {
+      "question": "¿Quién enseña las clases?",
+      "answer": "Las clases son dirigidas por el Sensei Ricardo Acchumi, cinturón negro homologado internacionalmente con más de 15 años de experiencia pedagógica y competitiva."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dojo-hikari
+
+---
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: dojo-hikari
+data:
+  NODE_ENV: "production"
+  PORT: "3000"
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dojo-hikari-deployment
+  namespace: dojo-hikari
+  labels:
+    app: dojo-hikari
+spec:
+  replicas: 2 # High Availability (HA) with Kubernetes replication
+  selector:
+    matchLabels:
+      app: dojo-hikari
+  template:
+    metadata:
+      labels:
+        app: dojo-hikari
+    spec:
+      containers:
+        - name: app-container
+          image: dojo-hikari-app:latest # Replace with actual registry address in real CI
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: app-config
+          env:
+            - name: DATABASE_URL
+              value: "postgres://dojouser:dojopassword123@postgres-service.dojo-hikari.svc.cluster.local:5432/dojohikari"
+          resources:
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: dojo-hikari-service
+  namespace: dojo-hikari
+spec:
+  type: NodePort # Exposed for Local minikube/k3s validation
+  selector:
+    app: dojo-hikari
+  ports:
+    - protocol: TCP
+      port: 3000
+      targetPort: 3000
+      nodePort: 30080
