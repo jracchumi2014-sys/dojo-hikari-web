@@ -1,0 +1,6 @@
+{
+  "name": "Dojo Hikari",
+  "description": "Karate Shotokan school landing page, interactive AI chatbot, PostgreSQL database, and secure admin dashboard.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

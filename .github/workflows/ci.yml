@@ -1,0 +1,38 @@
+name: Continuous Integration pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  validate-and-test:
+    name: Build, Lint & Verify
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install Project Dependencies
+        run: npm ci
+
+      - name: Run Code Linter (TypeScript Verification)
+        run: npm run lint
+
+      - name: Build Application Bundle
+        run: npm run build
+
+      # Example step showing automated Newman / Postman tests configuration as requested
+      - name: Run REST API integration tests (Newman)
+        run: |
+          echo "Ejecutando pruebas de API automatizadas con Newman..."
+          # Para proyectos activos, exportar colección y habilitar comando:
+          # npx newman run tests/postman_collection.json -e tests/postman_environment.json

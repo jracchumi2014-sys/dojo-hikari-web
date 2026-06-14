@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+    "mechatroner.rainbow-csv",
+    "yzhang.markdown-all-in-one",
+    "claudio-silva.thunder-client"
+  ]
+}
